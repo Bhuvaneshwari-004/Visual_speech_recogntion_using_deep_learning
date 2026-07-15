@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Lip Read Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Archivo+Black&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="bg-orb orb-a"></div>
+    <div class="bg-orb orb-b"></div>
+
+    <main class="app-shell">
+      <section class="hero">
+        <p class="tag">VISUAL SPEECH AI</p>
+        <h1>Lip Read Lab</h1>
+        <p class="subtitle">
+          Predict spoken words from lip movement only, from uploaded videos or real-time camera clips.
+        </p>
+      </section>
+
+      <section class="panel-grid">
+        <article class="card" id="uploadCard">
+          <h2>Upload Video</h2>
+          <p>Drop a silent speaking clip and get a prediction.</p>
+          <label class="file-btn" for="videoFile">Choose Video</label>
+          <input id="videoFile" type="file" accept="video/*" />
+          <button id="uploadBtn" class="action-btn">Run Upload Inference</button>
+          <p class="status" id="uploadStatus">Idle</p>
+        </article>
+
+        <article class="card" id="liveCard">
+          <h2>Live Camera</h2>
+          <p>Capture 2.5-second clips repeatedly and predict in near real time.</p>
+          <video id="liveVideo" autoplay muted playsinline></video>
+          <div class="live-controls">
+            <button id="startLive" class="action-btn">Start Live</button>
+            <button id="stopLive" class="action-btn ghost">Stop Live</button>
+          </div>
+          <p class="status" id="liveStatus">Camera off</p>
+        </article>
+      </section>
+
+      <section class="result-card">
+        <h3>Prediction</h3>
+        <p class="prediction" id="predictionText">-</p>
+        <p class="meta" id="predictionMeta">Waiting for inference...</p>
+      </section>
+    </main>
+
+    <script src="/static/script.js"></script>
+  </body>
+</html>

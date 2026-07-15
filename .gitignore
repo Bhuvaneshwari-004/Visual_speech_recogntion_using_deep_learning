@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+.env
+.DS_Store
+uploads/
+temp/
+models/*.pt
+models/*.pth
+models/*.joblib
